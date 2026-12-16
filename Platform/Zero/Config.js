@@ -10,7 +10,7 @@ const Config = {
   },
   Product: "Melatonin",
   Shipped: "26.12.1",
-  Launcher: "26.12.2",
+  Launcher: "26.12.3",
   Source: {
     Repo: "chalantpowered/Melatonin",
     Branch: "main",
@@ -44,7 +44,8 @@ const Config = {
     Loader: "WebGL.loader.js",
     Framework: "WebGL.framework.js",
     Code: "WebGL.wasm",
-    Data: "WebGL.data"
+    Data: "WebGL.data",
+    Scales: [{ Match: "Mali-G52", Scale: 0.7 }]
   },
   Phases: {
     Check: [0, 0.04],

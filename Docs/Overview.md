@@ -20,9 +20,8 @@ Press the backtick key, triple tap the bottom left corner, or open the page with
 
 ## Performance
 
-- `#perf` on the end of the address shows a small readout in the top left corner: frames per second, the slowest frames, main thread stalls over 50 ms in the last 10 seconds, canvas size, memory, and the graphics chip with its texture formats. A line is also written to the log every 10 seconds.
-- `#scale=0.75` draws the game at 75 percent of the screen's pixels and stretches it to fit. Any value from 0.25 to 2 works. It is remembered on the device; `#scale=reset` clears it. Reload the page after changing it.
-- After the game opens, the launcher stops copying the game's console output (log, info, debug) to the log viewer, unless the address has `#log` or `#perf`. Warnings and errors are still kept.
+- The game draws at a fixed fraction of the screen's pixels and stretches to fit. It is 1 everywhere except on chips listed in `Game.Scales` in `Config.js`: the Mali-G52 (Lenovo 100e Gen 4) draws at 0.7, which was measured as the best balance of sharpness and frame rate on that machine (the game is limited by pixel fill, not by memory or the main thread).
+- After the game opens, the launcher stops copying the game's console output (log, info, debug) to the log viewer, unless the address has `#log`. Warnings and errors are still kept.
 
 ## Releasing
 

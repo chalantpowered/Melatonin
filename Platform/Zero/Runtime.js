@@ -15,18 +15,24 @@ const Runtime = (function () {
     });
   };
 
-  const Scale = function () {
-    let Value = 1;
+  const Renderer = function () {
     try {
-      const Asked = /[#&]scale=([0-9.]+|reset)/i.exec(location.hash);
-      if (Asked) {
-        if (Asked[1] === "reset") localStorage.removeItem("MelatoninScale");
-        else localStorage.setItem("MelatoninScale", Asked[1]);
-      }
-      const Kept = parseFloat(localStorage.getItem("MelatoninScale"));
-      if (Kept > 0) Value = Math.min(2, Math.max(0.25, Kept));
-    } catch (Failure) {}
-    return Value;
+      const Canvas = document.createElement("canvas");
+      const Gl = Canvas.getContext("webgl2") || Canvas.getContext("webgl");
+      if (!Gl) return "";
+      const Info = Gl.getExtension("WEBGL_debug_renderer_info");
+      const Name = String(Info ? Gl.getParameter(Info.UNMASKED_RENDERER_WEBGL) : Gl.getParameter(Gl.RENDERER));
+      const Lose = Gl.getExtension("WEBGL_lose_context");
+      if (Lose) Lose.loseContext();
+      return Name;
+    } catch (Failure) {
+      return "";
+    }
+  };
+
+  const Pick = function (Name, Rules) {
+    for (const Rule of Rules) if (Name.indexOf(Rule.Match) !== -1) return Rule.Scale;
+    return 1;
   };
 
   const Boot = async function (Options) {
@@ -56,9 +62,12 @@ const Runtime = (function () {
     Phase("Start", 1);
     console.log("game data " + Data.length + " bytes, code and framework verified");
 
-    const Ratio = Scale();
-    window.Scale = Ratio;
-    console.log("render scale " + Ratio + " of " + (window.devicePixelRatio || 1) + " device pixels");
+    try {
+      localStorage.removeItem("MelatoninScale");
+    } catch (Failure) {}
+    const Chip = Renderer();
+    const Ratio = Pick(Chip, Settings.Game.Scales);
+    console.log("graphics " + (Chip || "unknown") + ", render scale " + Ratio);
     const Setup = {
       devicePixelRatio: (window.devicePixelRatio || 1) * Ratio,
       dataUrl: "",
@@ -89,13 +98,12 @@ const Runtime = (function () {
       URL.revokeObjectURL(Code);
     }
     if (Instance && Instance.Module) Instance.Module.preloadedData = null;
-    Logs.Attach(Instance);
     Phase("Load", 1);
     Options.Opened();
     return Instance;
   };
 
-  return { Boot: Boot };
+  return { Boot: Boot, Pick: Pick };
 })();
 
 if (typeof module !== "undefined") module.exports = Runtime;

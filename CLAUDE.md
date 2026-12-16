@@ -24,4 +24,4 @@ Single-file launcher for the Melatonin WebGL build (Half Asleep / Zaddy), run wi
 - Keep the Half Asleep logo out of the loader; credit lives in `Docs/Origin.md`.
 - After each push, purge jsDelivr with curl: `https://purge.jsdelivr.net/gh/chalantpowered/Melatonin@main/<file>` for `Latest.json` and `Launcher.html`.
 - Launcher builds are numbered `Launcher` in `Config.js` (shown first in the log). A change that touches only the launcher does not need a new release folder: rebuild with `Bundle.js` and bump `Launcher`.
-- `#perf` and `#scale=` are documented in `Docs/Overview.md`.
+- Render scale per graphics chip is `Game.Scales` in `Config.js` (Mali-G52 is 0.7). There is no manual override, and no perf readout.
