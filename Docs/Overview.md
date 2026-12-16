@@ -18,6 +18,10 @@ Chrome or another Chromium browser with WebGL 2, WebAssembly, IndexedDB and Web 
 
 Press the backtick key, triple tap the bottom left corner, or open the page with `#log` on the end of the address. The same key or taps close it. Failed launches also leave an error code in local storage (`MelatoninErrors`).
 
+## Opening the game
+
+Unity plays its own splash for about two seconds after it starts, then the game shows its dark purple, then the Half Asleep credit screen fades up from that purple. The launcher keeps its cover up until the credit screen has begun to fade in, so the splash is never seen. It does this by sampling the game's canvas inside Unity's own render loop (the only moment a WebGL canvas can be read) and watching for the picture to brighten while staying plain; a bright mark on dark, like the splash, does not count. The thresholds are `Game.Credit` in `Config.js`. If the credit screen is not seen within `Limit` (20 s) the cover opens anyway. The sampling stops once the cover leaves.
+
 ## Performance
 
 - The game draws at a fixed fraction of the screen's pixels and stretches to fit. It is 1 everywhere except on chips listed in `Game.Scales` in `Config.js`: the Mali-G52 (Lenovo 100e Gen 4) draws at 0.7, which was measured as the best balance of sharpness and frame rate on that machine (the game is limited by pixel fill, not by memory or the main thread).

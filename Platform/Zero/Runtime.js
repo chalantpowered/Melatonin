@@ -35,6 +35,55 @@ const Runtime = (function () {
     return 1;
   };
 
+  const Watch = function (Canvas, Note) {
+    const Tiny = document.createElement("canvas");
+    Tiny.width = 8;
+    Tiny.height = 5;
+    const Pen = Tiny.getContext("2d", { willReadFrequently: true });
+    const State = { Frames: 0, At: 0, R: 0, G: 0, B: 0, Range: 0, Light: 0, Off: false };
+    let Last = 0;
+    State.Hook = function () {
+      if (State.Off) return;
+      const Now = performance.now();
+      if (Now - Last < 80) return;
+      Last = Now;
+      try {
+        Pen.drawImage(Canvas, 0, 0, 8, 5);
+        const Data = Pen.getImageData(0, 0, 8, 5).data;
+        let R = 0, G = 0, B = 0, Low = 255, High = 0;
+        for (let I = 0; I < Data.length; I += 4) {
+          R += Data[I]; G += Data[I + 1]; B += Data[I + 2];
+          const Lum = (Data[I] + Data[I + 1] + Data[I + 2]) / 3;
+          if (Lum < Low) Low = Lum;
+          if (Lum > High) High = Lum;
+        }
+        const N = Data.length / 4;
+        State.R = Math.round(R / N); State.G = Math.round(G / N); State.B = Math.round(B / N);
+        State.Range = Math.round(High - Low);
+        State.Light = (State.R + State.G + State.B) / 3;
+        State.At = Now;
+        State.Frames++;
+        if (Note) Note(State);
+      } catch (Failure) {}
+    };
+    return State;
+  };
+
+  const Credit = function (Eye, Rule) {
+    return new Promise(function (Resolve) {
+      const Born = performance.now();
+      const Poll = setInterval(function () {
+        const Now = performance.now();
+        const Fresh = Eye.Frames > 2 && Now - Eye.At < 600;
+        const Seen = Fresh && Eye.Light >= Rule.Light && Eye.Range < Rule.Range;
+        if (Seen || Now - Born > Rule.Limit) {
+          clearInterval(Poll);
+          Resolve(Seen ? "seen" : "late");
+        }
+      }, 40);
+    });
+  };
+
   const Boot = async function (Options) {
     const Release = Options.Release;
     const Settings = Options.Config;
@@ -85,6 +134,8 @@ const Runtime = (function () {
       }
     };
 
+    const Eye = Watch(Options.Canvas);
+    Setup.postMainLoop = Eye.Hook;
     Phase("Load", 0);
     let Instance = null;
     try {
@@ -99,11 +150,14 @@ const Runtime = (function () {
     }
     if (Instance && Instance.Module) Instance.Module.preloadedData = null;
     Phase("Load", 1);
+    const How = await Credit(Eye, Game.Credit);
+    Eye.Off = true;
+    console.log("credit screen " + (How === "seen" ? "is fading in" : "not seen in time, opening anyway"));
     Options.Opened();
     return Instance;
   };
 
-  return { Boot: Boot, Pick: Pick };
+  return { Boot: Boot, Pick: Pick, Credit: Credit };
 })();
 
 if (typeof module !== "undefined") module.exports = Runtime;
