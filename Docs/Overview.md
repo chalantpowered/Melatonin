@@ -18,6 +18,12 @@ Chrome or another Chromium browser with WebGL 2, WebAssembly, IndexedDB and Web 
 
 Press the backtick key, triple tap the bottom left corner, or open the page with `#log` on the end of the address. The same key or taps close it. Failed launches also leave an error code in local storage (`MelatoninErrors`).
 
+## Performance
+
+- `#perf` on the end of the address shows a small readout in the top left corner: frames per second, the slowest frames, main thread stalls over 50 ms in the last 10 seconds, canvas size, memory, and the graphics chip with its texture formats. A line is also written to the log every 10 seconds.
+- `#scale=0.75` draws the game at 75 percent of the screen's pixels and stretches it to fit. Any value from 0.25 to 2 works. It is remembered on the device; `#scale=reset` clears it. Reload the page after changing it.
+- After the game opens, the launcher stops copying the game's console output (log, info, debug) to the log viewer, unless the address has `#log` or `#perf`. Warnings and errors are still kept.
+
 ## Releasing
 
 1. Add `Platform/Releases/YY/M/N/` with the changed files. Large files are cut with `split -b 16777216 -d -a 2 File File` into `File00`, `File01` and so on. Only `.tar`, `.wasm` and `.data` names are joined into groups.

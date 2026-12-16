@@ -143,6 +143,7 @@ const Frontend = (function () {
         Report: Report,
         Opened: function () {
           Opened = true;
+          Logs.Quiet();
           clearInterval(Ticker);
           Meter.Finish();
           const Ready = Math.max(450, Born + Config.Motion.Blank + Config.Motion.Appear - Date.now());

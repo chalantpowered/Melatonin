@@ -15,6 +15,20 @@ const Runtime = (function () {
     });
   };
 
+  const Scale = function () {
+    let Value = 1;
+    try {
+      const Asked = /[#&]scale=([0-9.]+|reset)/i.exec(location.hash);
+      if (Asked) {
+        if (Asked[1] === "reset") localStorage.removeItem("MelatoninScale");
+        else localStorage.setItem("MelatoninScale", Asked[1]);
+      }
+      const Kept = parseFloat(localStorage.getItem("MelatoninScale"));
+      if (Kept > 0) Value = Math.min(2, Math.max(0.25, Kept));
+    } catch (Failure) {}
+    return Value;
+  };
+
   const Boot = async function (Options) {
     const Release = Options.Release;
     const Settings = Options.Config;
@@ -42,7 +56,11 @@ const Runtime = (function () {
     Phase("Start", 1);
     console.log("game data " + Data.length + " bytes, code and framework verified");
 
+    const Ratio = Scale();
+    window.Scale = Ratio;
+    console.log("render scale " + Ratio + " of " + (window.devicePixelRatio || 1) + " device pixels");
     const Setup = {
+      devicePixelRatio: (window.devicePixelRatio || 1) * Ratio,
       dataUrl: "",
       frameworkUrl: Framework,
       codeUrl: Code,
@@ -71,6 +89,7 @@ const Runtime = (function () {
       URL.revokeObjectURL(Code);
     }
     if (Instance && Instance.Module) Instance.Module.preloadedData = null;
+    Logs.Attach(Instance);
     Phase("Load", 1);
     Options.Opened();
     return Instance;

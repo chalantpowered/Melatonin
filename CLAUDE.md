@@ -23,3 +23,5 @@ Single-file launcher for the Melatonin WebGL build (Half Asleep / Zaddy), run wi
 - The canvas id stays `canvas`. The loader shows the wordmark only (no moon above the name), black background, loading bar `#BD6EC0`, gray `#0f0f0f` corner text, no console in the UI. Keep the log viewer in `Logs.js`.
 - Keep the Half Asleep logo out of the loader; credit lives in `Docs/Origin.md`.
 - After each push, purge jsDelivr with curl: `https://purge.jsdelivr.net/gh/chalantpowered/Melatonin@main/<file>` for `Latest.json` and `Launcher.html`.
+- Launcher builds are numbered `Launcher` in `Config.js` (shown first in the log). A change that touches only the launcher does not need a new release folder: rebuild with `Bundle.js` and bump `Launcher`.
+- `#perf` and `#scale=` are documented in `Docs/Overview.md`.

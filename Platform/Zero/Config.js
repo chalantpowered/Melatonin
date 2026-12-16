@@ -10,6 +10,7 @@ const Config = {
   },
   Product: "Melatonin",
   Shipped: "26.12.1",
+  Launcher: "26.12.2",
   Source: {
     Repo: "chalantpowered/Melatonin",
     Branch: "main",
