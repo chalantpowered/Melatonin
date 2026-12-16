@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#000;color-scheme:dark">
+<html lang="en" style="background:#0E0710;color-scheme:dark">
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="Icon.png">
 <title>Melatonin</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0E0710">
 <meta name="description" content="Melatonin launcher.">
 <style>
 #Cover { --Blank: 500ms; --Appear: 600ms; --Fade: 520ms; --Dim: 520ms; --Ramp: 200ms; --Dissolve: 700ms; }
@@ -21,16 +21,16 @@
 #Cover .Logo img { filter: grayscale(0) brightness(1); transition: filter var(--Dim) ease; }
 #Cover.Failed .Logo img { filter: grayscale(1) brightness(0.7345); }
 
-html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
-#canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
-#Cover { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; color: #e8eaed; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0E0710; }
+#canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #0E0710; }
+#Cover { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0E0710; color: #e8eaed; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
 
 #Cover .Logo { display: flex; justify-content: center; margin-bottom: 30px; }
 #Cover .Logo img { display: block; width: min(220px, 55vw); height: auto; object-fit: contain; }
-#Cover .Track { width: min(220px, 55vw); height: 8px; background: #0f0f0f; border-radius: 999px; overflow: hidden; }
+#Cover .Track { width: min(176px, 44vw); height: 8px; background: #1B101E; border-radius: 999px; overflow: hidden; }
 #Cover .Track i { display: block; height: 6px; width: 0; margin: 1px; background: #BD6EC0; border-radius: 999px; max-width: calc(100% - 2px); }
-#Corner { position: absolute; left: 17px; bottom: 17px; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; color: #0f0f0f; }
-#Note { position: absolute; right: 20px; bottom: 17px; font-size: 12px; line-height: 16px; font-weight: 500; color: #0f0f0f; white-space: nowrap; }
+#Corner { position: absolute; left: 17px; bottom: 17px; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; color: #BD6EC0; }
+#Note { position: absolute; right: 20px; bottom: 17px; font-size: 12px; line-height: 16px; font-weight: 500; color: #BD6EC0; white-space: nowrap; }
 #Tap { position: fixed; left: 0; bottom: 0; width: 140px; height: 44px; z-index: 10; background: transparent; }
 </style>
 </head>
@@ -40,7 +40,7 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 <div class="Logo"><img src="Melatonin.png" alt="Melatonin"></div>
 <div class="Track"><i id="Fill"></i></div>
 <div id="Corner"><span>Melatonin </span><span id="Edition"><span></span><span></span><span></span></span></div>
-<div id="Note">Chalant ARX</div>
+<div id="Note">Peak Zero</div>
 </div>
 <div id="Tap"></div>
 <script src="Config.js"></script>
